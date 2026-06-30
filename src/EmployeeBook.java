@@ -114,7 +114,7 @@ public class EmployeeBook {
 
     public Employee findEmployeeId(int id) {
         for (int i = 0; i < book.length; i++) {
-            if (book[i] != null && i == id) {
+            if (book[i] != null && book[i].getIdEmployee() == id) {
                 return book[i];
             }
         }
