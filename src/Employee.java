@@ -2,14 +2,16 @@ public class Employee {
     private String name; // ФИО
     private int department; //отдел
     private int salary; // ЗП
+    private int id;
 
-    private static int id = 0;//Добавьте статическую переменную-счетчик, которая будет отвечать за id
+    private static int count = 0;//Добавьте статическую переменную-счетчик, которая будет отвечать за id
 
     public Employee(String name, int department, int salary) {
         this.name = name;
         this.department = department;
         this.salary = salary;
-        id++;
+        this.id = count;
+        count++;
     }
 
     public int getIdEmployee() {
@@ -39,9 +41,11 @@ public class Employee {
     public void setSalary(int salary) {
         this.salary = Integer.valueOf(salary);
     }
+
     public String printShortInfo() {
         return name + " " + salary;
     }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
@@ -54,9 +58,8 @@ public class Employee {
     }
 
     public String toString() {
-        return "Работник ФИО - " + name + " отдел - " + department + " зарплата - " + salary+"   "+id;
+        return "Работник ФИО - " + name + " отдел - " + department + " зарплата - " + salary;
     }
-
 
 
 }
